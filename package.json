@@ -1,0 +1,16 @@
+{
+  "name": "shopez-ecommerce-platform",
+  "private": true,
+  "version": "1.0.0",
+  "description": "ShopEZ MERN e-commerce platform",
+  "scripts": {
+    "client": "npm --prefix client run dev",
+    "server": "npm --prefix server run dev",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "build": "npm --prefix client run build",
+    "install:all": "npm install && npm --prefix client install && npm --prefix server install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
