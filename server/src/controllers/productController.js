@@ -81,7 +81,16 @@ export const updateProduct = asyncHandler(async (req, res) => {
     }
   }
 
-  const fields = ['name', 'categoryId', 'price', 'stock', 'description', 'imageUrl', 'isActive'];
+  const fields = [
+    'name',
+    'categoryId',
+    'price',
+    'stock',
+    'estimatedDeliveryDays',
+    'description',
+    'imageUrl',
+    'isActive',
+  ];
 
   fields.forEach((field) => {
     if (req.body[field] !== undefined) {

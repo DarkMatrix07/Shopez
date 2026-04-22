@@ -24,6 +24,13 @@ const productSchema = new mongoose.Schema(
       min: [0, 'Stock cannot be negative'],
       default: 0,
     },
+    estimatedDeliveryDays: {
+      type: Number,
+      required: [true, 'Estimated delivery days is required'],
+      min: [1, 'Estimated delivery days must be at least 1'],
+      max: [60, 'Estimated delivery days cannot exceed 60'],
+      default: 5,
+    },
     description: {
       type: String,
       required: [true, 'Description is required'],

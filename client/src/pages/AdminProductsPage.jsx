@@ -13,6 +13,7 @@ const EMPTY_FORM = {
   categoryId: '',
   price: '',
   stock: '',
+  estimatedDeliveryDays: '5',
   description: '',
   imageUrl: '',
   isActive: true,
@@ -21,6 +22,7 @@ const EMPTY_FORM = {
 function normalizeProductPayload(form) {
   return {
     ...form,
+    estimatedDeliveryDays: Number(form.estimatedDeliveryDays),
     price: Number(form.price),
     stock: Number(form.stock),
   };
@@ -78,6 +80,7 @@ export default function AdminProductsPage() {
       categoryId: product.categoryId?._id || product.categoryId || '',
       price: String(product.price),
       stock: String(product.stock),
+      estimatedDeliveryDays: String(product.estimatedDeliveryDays || 5),
       description: product.description,
       imageUrl: product.imageUrl,
       isActive: product.isActive,
@@ -205,6 +208,20 @@ export default function AdminProductsPage() {
             </label>
           </div>
           <label>
+            <span>Estimated delivery days</span>
+            <input
+              max="60"
+              min="1"
+              name="estimatedDeliveryDays"
+              onChange={updateField}
+              placeholder="5"
+              required
+              step="1"
+              type="number"
+              value={form.estimatedDeliveryDays}
+            />
+          </label>
+          <label>
             <span>Image URL</span>
             <input
               name="imageUrl"
@@ -263,6 +280,7 @@ export default function AdminProductsPage() {
                     <th>Category</th>
                     <th>Price</th>
                     <th>Stock</th>
+                    <th>Delivery</th>
                     <th>Status</th>
                     <th>Actions</th>
                   </tr>
@@ -279,6 +297,7 @@ export default function AdminProductsPage() {
                       <td>{product.categoryId?.categoryName || '—'}</td>
                       <td>{formatCurrency(product.price)}</td>
                       <td>{product.stock}</td>
+                      <td>{product.estimatedDeliveryDays || 5} days</td>
                       <td>
                         <span className={product.isActive ? 'status active' : 'status inactive'}>
                           {product.isActive ? 'Listed' : 'Unlisted'}

@@ -31,6 +31,7 @@ const products = [
     categoryName: 'Electronics',
     price: 1499,
     stock: 30,
+    estimatedDeliveryDays: 3,
     description: 'A compact fast wireless charger for compatible phones and earbuds.',
     imageUrl:
       'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=900&q=80',
@@ -40,6 +41,7 @@ const products = [
     categoryName: 'Fashion',
     price: 2199,
     stock: 18,
+    estimatedDeliveryDays: 5,
     description: 'A structured daily bag with organized storage for phone, wallet, and keys.',
     imageUrl:
       'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=80',
@@ -49,6 +51,7 @@ const products = [
     categoryName: 'Home Appliances',
     price: 1899,
     stock: 24,
+    estimatedDeliveryDays: 4,
     description: 'An adjustable desk lamp with warm, cool, and reading light modes.',
     imageUrl:
       'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=80',
@@ -58,6 +61,7 @@ const products = [
     categoryName: 'Accessories',
     price: 499,
     stock: 75,
+    estimatedDeliveryDays: 2,
     description: 'A durable one-meter charging cable for USB-C devices.',
     imageUrl:
       'https://images.unsplash.com/photo-1609692814858-f7cd2f0afa4f?auto=format&fit=crop&w=900&q=80',

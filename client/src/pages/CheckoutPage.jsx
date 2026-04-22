@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { LockKeyhole, MapPin, PackageCheck } from 'lucide-react';
 import { createOrder } from '../api/orders.js';
 import { useCart } from '../context/CartContext.jsx';
 import { formatCurrency, getApiError } from '../utils/format.js';
@@ -76,7 +77,7 @@ export default function CheckoutPage() {
         <div>
           <p className="eyebrow">Checkout</p>
           <h1>Place order</h1>
-          <p>Confirm delivery details and review your order total.</p>
+          <p>Confirm delivery details, review the total, and place the order securely.</p>
         </div>
         <Link className="button button-secondary" to="/cart">
           Back to cart
@@ -85,7 +86,10 @@ export default function CheckoutPage() {
 
       <div className="checkout-layout">
         <form className="workspace-form" onSubmit={handleSubmit}>
-          <h2>Shipping details</h2>
+          <h2 className="flex items-center gap-2">
+            <MapPin aria-hidden="true" size={18} />
+            Shipping details
+          </h2>
           <label>
             <span>Full name</span>
             <input
@@ -169,12 +173,16 @@ export default function CheckoutPage() {
           </div>
           {error ? <p className="form-error">{error}</p> : null}
           <button className="button button-primary full-width" disabled={isSubmitting} type="submit">
+            {!isSubmitting ? <LockKeyhole aria-hidden="true" size={16} /> : null}
             {isSubmitting ? 'Placing order...' : 'Place order'}
           </button>
         </form>
 
         <aside className="cart-summary order-summary">
-          <h2>Order summary</h2>
+          <h2 className="flex items-center gap-2">
+            <PackageCheck aria-hidden="true" size={18} />
+            Order summary
+          </h2>
           <div className="summary-list">
             {cart.items.map((item) => (
               <div className="summary-item" key={item.product?._id}>

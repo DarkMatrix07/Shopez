@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Search, ShoppingBag, SlidersHorizontal } from 'lucide-react';
 import { getCategories } from '../api/categories.js';
 import { getProducts } from '../api/products.js';
 import ProductCard from '../components/ProductCard.jsx';
@@ -114,10 +115,11 @@ export default function CatalogPage() {
       <div className="catalog-hero">
         <div>
           <p className="eyebrow">Catalog</p>
-          <h1>Browse products</h1>
-          <p>Search by keyword or filter by category.</p>
+          <h1>Find the right product faster.</h1>
+          <p>Search across categories, compare stock, and add items without losing your place.</p>
         </div>
         <Link className="button button-secondary" to="/cart">
+          <ShoppingBag aria-hidden="true" size={16} />
           View cart
         </Link>
       </div>
@@ -145,6 +147,7 @@ export default function CatalogPage() {
           </select>
         </label>
         <button className="button button-primary" type="submit">
+          <Search aria-hidden="true" size={16} />
           Apply
         </button>
         <button
@@ -152,6 +155,7 @@ export default function CatalogPage() {
           type="button"
           onClick={() => setSearchParams({})}
         >
+          <SlidersHorizontal aria-hidden="true" size={16} />
           Reset
         </button>
       </form>

@@ -5,6 +5,8 @@ dist
 !.env.example
 npm-debug.log*
 dev-server.log
+client-dev*.log
+server-dev*.log
 client/node_modules
 client/dist
 server/node_modules

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { LockKeyhole, Mail, UserRound } from 'lucide-react';
 
 const INITIAL_VALUES = {
   name: '',
@@ -45,13 +46,13 @@ export default function AuthForm({ mode, onSubmit, error }) {
     <section className="auth-page">
       <div className="auth-art" aria-hidden="true">
         <img
-          src="https://images.unsplash.com/photo-1607082350899-7e105aa886ae?auto=format&fit=crop&w=1200&q=80"
+          src="https://images.unsplash.com/photo-1492707892479-7bc8d5a4ee93?auto=format&fit=crop&w=1200&q=80"
           alt=""
         />
         <div className="auth-art-copy">
           <p className="eyebrow">ShopEZ</p>
           <h1>Shop smarter, order easier.</h1>
-          <p>Browse products, add to cart, and track your orders — all in one place.</p>
+          <p>Browse products, add to cart, and track your orders from one place.</p>
         </div>
       </div>
 
@@ -60,13 +61,16 @@ export default function AuthForm({ mode, onSubmit, error }) {
         <p className="form-intro">
           {isRegister
             ? 'Create an account to start shopping.'
-            : 'Sign in to continue.'}
+            : 'Sign in to continue shopping.'}
         </p>
 
         <form className="auth-form" onSubmit={handleSubmit}>
           {isRegister ? (
             <label>
-              <span>Name</span>
+              <span className="inline-flex items-center gap-2">
+                <UserRound aria-hidden="true" size={15} />
+                Name
+              </span>
               <input
                 autoComplete="name"
                 name="name"
@@ -80,7 +84,10 @@ export default function AuthForm({ mode, onSubmit, error }) {
           ) : null}
 
           <label>
-            <span>Email</span>
+            <span className="inline-flex items-center gap-2">
+              <Mail aria-hidden="true" size={15} />
+              Email
+            </span>
             <input
               autoComplete="email"
               name="email"
@@ -93,7 +100,10 @@ export default function AuthForm({ mode, onSubmit, error }) {
           </label>
 
           <label>
-            <span>Password</span>
+            <span className="inline-flex items-center gap-2">
+              <LockKeyhole aria-hidden="true" size={15} />
+              Password
+            </span>
             <input
               autoComplete={isRegister ? 'new-password' : 'current-password'}
               minLength={6}

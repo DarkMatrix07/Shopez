@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
+import { ArrowRight, Trash2 } from 'lucide-react';
 import { useCart } from '../context/CartContext.jsx';
 import { formatCurrency, getApiError } from '../utils/format.js';
 
@@ -63,7 +64,7 @@ export default function CartPage() {
         <div>
           <p className="eyebrow">Cart</p>
           <h1>Shopping cart</h1>
-          <p>Review items and quantities before checkout.</p>
+          <p>Review quantities, remove extras, and continue to a focused checkout.</p>
         </div>
         <Link className="button button-secondary" to="/catalog">
           Continue shopping
@@ -109,6 +110,7 @@ export default function CartPage() {
                       type="button"
                       onClick={() => handleRemove(productId)}
                     >
+                      <Trash2 aria-hidden="true" className="mr-1 inline-block" size={14} />
                       Remove
                     </button>
                   </div>
@@ -129,6 +131,7 @@ export default function CartPage() {
             </div>
             <Link className="button button-primary full-width" to="/checkout">
               Checkout
+              <ArrowRight aria-hidden="true" size={16} />
             </Link>
             <button className="button button-secondary full-width" type="button" onClick={handleClear}>
               Clear cart

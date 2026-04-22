@@ -65,10 +65,37 @@ const orderSchema = new mongoose.Schema(
       enum: ['Placed', 'Processing', 'Shipped', 'Delivered', 'Cancelled'],
       default: 'Placed',
     },
+    estimatedDeliveryDays: {
+      type: Number,
+      min: 1,
+      max: 60,
+      default: null,
+    },
+    estimatedDeliveryDate: {
+      type: Date,
+      default: null,
+    },
+    estimatedDeliveryUpdatedAt: {
+      type: Date,
+      default: null,
+    },
     paymentStatus: {
       type: String,
       enum: ['Pending', 'Paid', 'Failed', 'Refunded', 'COD'],
       default: 'COD',
+    },
+    cancelledAt: {
+      type: Date,
+      default: null,
+    },
+    cancelledBy: {
+      type: String,
+      enum: ['customer', 'admin', null],
+      default: null,
+    },
+    stockRestoredAt: {
+      type: Date,
+      default: null,
     },
   },
   {

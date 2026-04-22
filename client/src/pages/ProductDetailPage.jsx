@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { ArrowLeft, ShoppingBag } from 'lucide-react';
 import { getProduct } from '../api/products.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useCart } from '../context/CartContext.jsx';
@@ -98,6 +99,7 @@ export default function ProductDetailPage() {
       </div>
       <div className="product-detail-copy">
         <Link className="back-link" to="/catalog">
+          <ArrowLeft aria-hidden="true" className="mr-1 inline-block" size={15} />
           Back to catalog
         </Link>
         <p className="eyebrow">{product.categoryId?.categoryName || 'Product'}</p>
@@ -123,6 +125,7 @@ export default function ProductDetailPage() {
             disabled={isOutOfStock || isSubmitting}
             type="submit"
           >
+            {!isOutOfStock && !isSubmitting ? <ShoppingBag aria-hidden="true" size={16} /> : null}
             {isSubmitting ? 'Adding...' : isOutOfStock ? 'Unavailable' : 'Add to cart'}
           </button>
         </form>

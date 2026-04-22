@@ -1,5 +1,6 @@
 import express from 'express';
 import {
+  cancelOrder,
   createOrder,
   getOrder,
   listAllOrders,
@@ -16,6 +17,7 @@ router.post('/', createOrder);
 router.get('/my', listMyOrders);
 router.get('/admin/all', adminOnly, listAllOrders);
 router.get('/:id', getOrder);
+router.patch('/:id/cancel', cancelOrder);
 router.patch('/:id/status', adminOnly, updateOrderStatus);
 
 export default router;

@@ -20,6 +20,11 @@ export async function getOrder(id) {
   return response.data.order;
 }
 
+export async function cancelOrder(id) {
+  const response = await http.patch(`/orders/${id}/cancel`);
+  return response.data.order;
+}
+
 export async function updateOrderStatus(id, payload) {
   const response = await http.patch(`/orders/${id}/status`, payload);
   return response.data.order;

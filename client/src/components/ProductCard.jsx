@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { ShoppingBag } from 'lucide-react';
 import { formatCurrency } from '../utils/format.js';
 
 export default function ProductCard({ onAddToCart, product }) {
@@ -6,7 +7,7 @@ export default function ProductCard({ onAddToCart, product }) {
   const isOutOfStock = product.stock < 1;
 
   return (
-    <article className="product-card">
+    <article className="product-card group">
       <Link className="product-image-link" to={`/products/${product._id}`}>
         <img src={product.imageUrl} alt={product.name} />
       </Link>
@@ -18,7 +19,9 @@ export default function ProductCard({ onAddToCart, product }) {
         <p>{product.description}</p>
         <div className="product-card-meta">
           <strong>{formatCurrency(product.price)}</strong>
-          <span>{isOutOfStock ? 'Out of stock' : `${product.stock} in stock`}</span>
+          <span className={isOutOfStock ? 'text-red-700' : ''}>
+            {isOutOfStock ? 'Out of stock' : `${product.stock} in stock`}
+          </span>
         </div>
         <button
           className="button button-primary full-width"
@@ -26,6 +29,7 @@ export default function ProductCard({ onAddToCart, product }) {
           type="button"
           onClick={() => onAddToCart(product)}
         >
+          {!isOutOfStock ? <ShoppingBag aria-hidden="true" size={16} /> : null}
           {isOutOfStock ? 'Unavailable' : 'Add to cart'}
         </button>
       </div>
